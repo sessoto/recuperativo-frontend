@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
   Button, Card, CardActions, CardContent, CardHeader, FormControl, FormControlLabel,
-  FormLabel, MenuItem, Radio, RadioGroup, Rating, Slider, TextField, Typography,
+  FormLabel, InputLabel, MenuItem, Radio, RadioGroup, Rating, Select, Slider, TextField, Typography,
 } from '@mui/material'
 
 const modalidades = ['Guiada', 'Autoguiada']
@@ -30,7 +30,7 @@ function ReservaForm({ onCreateReserva = () => {} }) {
     setDificultad(1)
   }
 
-  // El <form> usa la validación propia del navegador: el Select tiene "required",
+  // El <form> usa la validación propia del navegador: el FormControl del Select es "required",
   // así que no se puede registrar sin elegir el tipo de transporte.
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -82,12 +82,15 @@ function ReservaForm({ onCreateReserva = () => {} }) {
           </FormControl>
 
           <div className="mb-3">
-            <TextField select required label="Tipo de Transporte" fullWidth value={transporte}
-              onChange={(e) => setTransporte(e.target.value)}>
-              {transportes.map((t) => (
-                <MenuItem key={t} value={t}>{t}</MenuItem>
-              ))}
-            </TextField>
+            <FormControl fullWidth required>
+              <InputLabel id="transporte-label">Tipo de Transporte</InputLabel>
+              <Select labelId="transporte-label" label="Tipo de Transporte *" value={transporte}
+                onChange={(e) => setTransporte(e.target.value)}>
+                {transportes.map((t) => (
+                  <MenuItem key={t} value={t}>{t}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </div>
 
           <div className="mb-3">

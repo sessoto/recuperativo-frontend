@@ -21,7 +21,7 @@ npm run dev      # http://localhost:5173
 - **Reservar Excursión** (formulario dentro de un `Card`):
   - Nombre del Cliente, Teléfono de Contacto (`type="number"`), Destino de la Excursión y Descripción de la Actividad Ecológica (`multiline`), todos con `TextField`;
   - Modalidad de Excursión con `RadioGroup` (Guiada / Autoguiada);
-  - Tipo de Transporte con `Select`, obligatorio (Bicicleta, Coche Compartido, Autocar Ecológico, Otro);
+  - Tipo de Transporte con `Select` (`FormControl` + `InputLabel` + `Select`), obligatorio (Bicicleta, Coche Compartido, Autocar Ecológico, Otro);
   - Número de Participantes con `Slider` (enteros de 1 a 20);
   - Nivel de Dificultad Ecológica con `Rating` (de 1 a 5, mínimo 1 estrella);
   - botón **Registrar Reserva**, que agrega la reserva a la lista.
