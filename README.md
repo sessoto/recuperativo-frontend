@@ -5,7 +5,7 @@
 | Matías Ignacio Fernández Andía | 202229826-k | matias.fernandeza@usm.cl |
 
 Sistema web para gestionar las reservas de excursiones ecológicas de la empresa **Rutas Sansanas**.
-Hecho con React 19 + Vite, Material UI 9 (`@mui/material`), Bootstrap (solo grilla y utilidades) y la fuente Roboto.
+Hecho con React 19 + Vite, Material UI 9 (`@mui/material` y `@mui/icons-material`), Bootstrap (solo grilla y utilidades) y la fuente Roboto.
 
 ## Cómo ejecutarlo
 Requiere Node 20.19+ o 22.12+ (`node -v`).
@@ -30,14 +30,16 @@ npm run dev      # http://localhost:5173
   - muestra el tipo de transporte en un `Chip` de color: Bicicleta en verde (`success`), Coche Compartido en naranjo (`warning`), Autocar Ecológico en azul (`info`) y Otro sin color (`default`);
   - el botón **Cancelar Reserva** elimina esa reserva de la lista.
 - Grilla de Bootstrap: el formulario y la tabla van lado a lado en pantallas grandes (`col-xl-4` / `col-xl-8`) y uno debajo del otro en pantallas chicas.
+- **Tema visual:** oscuro por defecto, con un botón en la barra para cambiar a claro (la elección queda guardada en el navegador). La paleta es rosado pastel y morado oscuro pastel, definida en `src/theme.js` (`createTheme` + `ThemeProvider`). Los Chips de transporte mantienen los colores que pide el enunciado.
 
 ## Estructura (patrón Container / componentes presentacionales)
 ```
 src/
-├── main.jsx                          punto de partida (createRoot + tema MUI verde + CssBaseline)
-├── App.jsx                           Header + ReservasContainer
+├── main.jsx                          punto de partida (createRoot + ThemeProvider + CssBaseline)
+├── theme.js                          tema MUI: oscuro / claro, rosado y morado pastel
+├── App.jsx                           Header + ReservasContainer; maneja el modo oscuro / claro
 ├── index.css                         Roboto + Bootstrap (reboot, grid, utilities)
-├── layouts/Header.jsx                AppBar con el nombre y el lema
+├── layouts/Header.jsx                AppBar con el nombre, el lema y el botón de tema
 ├── containers/ReservasContainer.jsx  dueño de la lista: useState([]), insertar (spread) y cancelar (filter)
 └── components/
     ├── ReservaForm.jsx               formulario: un useState por campo; avisa al padre con onCreateReserva

@@ -40,7 +40,7 @@ function ReservasTable({ reservas = [], onCancelar = () => {} }) {
             <TableBody>
               {reservas.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} align="center" className="text-secondary">
+                  <TableCell colSpan={7} align="center" sx={{ color: 'text.secondary' }}>
                     Aún no hay reservas registradas
                   </TableCell>
                 </TableRow>
